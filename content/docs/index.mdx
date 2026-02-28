@@ -4,6 +4,75 @@ description: All updates to Fire in one place
 icon: History
 ---
 
+## Saturday, February 28 2026
+
+### Fire+ is now available through Discord
+
+To make Fire+ more accessible, support for Discord's app monetization has been added alongside the existing Stripe implementation, allowing you to subscribe to Fire+ as easy as you would subscribe to Nitro
+
+This does come with some limitations though:
+- Prices are pre-defined, meaning it may be a tad more expensive than purchasing through Stripe (expecially when currency conversion is involved)
+- You cannot add additonal servers to your subscription, you must purchase a Fire+ subscription for each server
+- Fire's refund policy does not apply to Discord subscriptions meaning you are at the mercy of Discord for any payment issues
+
+Fire+ purchased through Discord provides the same great benefits, both for the server you add it to and yourself. You can view the highlights of what Fire+ includes by checking out the `Store` option on the bot's profile or check out the [Fire+ page](knowledgebase/fireplus)
+
+## Friday, February 27 2026
+
+### In-App Appeals
+
+When intially building Fire's appeals feature, the goal was to have the appeal form be a modal that you access through Discord but due to limitations with interactions, this ended up being scrapped and replaced with the online appeal form built into Fire's website
+
+Recently, I realised that was a stupid decision, and took the time to completely rebuild it (as I didn't keep the code) and now offer both options!
+
+When you are banned from a server with appeals enabled, you'll be given two options:
+- **Online Appeal**: Always available, but it requires leaving Discord to open the Fire website
+- **In-App Appeal**: Requires a mutual server or having the bot added as a User App (this is the limitation I was referring to earlier)
+
+The In-App Appeal button will fail if that limitation is not met, hence why the online option is there for you to use
+
+### New Form Item Types
+
+Discord recently introduced new components for modals (checkbox, checkbox group & radio group) and you can now use these in your appeal form!
+
+The single checkbox allows you to have a simple yes/no input, though these can't be set as required. Checkbox groups can be required though and allow you to have multiple options, including limiting how many the user can/must select. Radio groups are similar to checkbox groups but only allow one option to be selected
+
+If you have any feedback on appeals or form item types, let me know in the [Fire Discord](https://inv.wtf/fire)
+
+## Friday, February 20 2026
+
+### Improved Invite Logging
+
+In recent times, the existing method for guessing the invite a user joined with was causing issues with rate limits and even getting Fire's IP address blocked temporarily, preventing other features from functioning.
+
+This got me to thinking, if Discord can show the invite a user used with 100% accuracy, why can't I? Unfortunately, it's not as simple as it sounds. Discord does not provide this information to you in realtime via the gateway, instead, it's only available by the same endpoint that powers the members tab in the app
+
+By fetching members using this endpoint, I am able to see users who recently joined and how they joined (so not just invites but discovery, manual verification, integrations etc.) and add this information to your member logs as well as handling invite roles
+
+To avoid getting hit with ratelimits again and because the endpoint is already delayed due to it using the same technology as search, it isn't queried as soon as someone joins. Instead, it fetches on an interval, checking up to 600 recent joins to get their join method then it updates existing log messages with this information. The bigger your server is, the shorter the interval is to handle increased join rates in larger servers
+
+If you have any feedback on join method logging & invite roles, let me know in the [Fire Discord](https://inv.wtf/fire)
+
+### Moderator Stats Timeframe
+
+The `/modlogs moderator-stats` command now allows you to set a more fine-grained timeframe, rather than always viewing up to now. By providing input to both `time` & `until` arguments, you can get stats for actions taken between two dates, and these can be used individually too if you wish to view, for example, the last 30 days of stats or stats up until 2 weeks ago
+
+## Saturday, January 24 2026
+
+### `/minecraft check-log` command
+
+If you're a Fire+ subscriber, you can now access Fire's powerful Minecraft log scanning feature from anywhere through the power of User Apps and the brand new `/minecraft check-log` command
+
+With this command, you can either provide a supported paste link or attach a log file for it to scan and it'll provide you with any solutions, recommendations and possible culprits it can find!
+
+### Log Scanning Improvements
+
+Wait, possible culprits? Yes! Fire's scanning is much smarter now and can read deeper into the log to find potential culprits for errors & crashes and list them for you
+
+This also comes with the removal of the size limit for scanning logs, however only logs that are 25MB or less can be reuploaded with sensitive information removed for easier viewing
+
+These improvements are thanks to a brand new Cloudflare Worker designed specifically for scanning logs with much better code allowing quicker & more thorough analysis
+
 ## Thursday, January 15 2026
 
 ### Better AutoMod Quotes
@@ -264,7 +333,7 @@ The dropdown menu can be used to edit everything from the author to the footer w
 The ID given can be used by anyone to send the embed but only the user who created the embed can edit/delete it
 </Callout>
 
-You are limited to 5 custom embeds by default but can double this limit with [Fire+](hc/plus.md)
+You are limited to 5 custom embeds by default but can double this limit with [Fire+](knowledgebase/fireplus)
 
 ### `/user` Command Updates
 
@@ -311,7 +380,7 @@ You can now quote a range of messages by providing a start and end link, separat
 ![](./.gitbook/assets/iterable-quotes-demo.png)
 
 <Callout type="warn">
-Just like with regular quoting, there are limits in place to prevent abuse! By default, you can quote up to 5 extra messages and double that with [Fire+](hc/plus.md)
+Just like with regular quoting, there are limits in place to prevent abuse! By default, you can quote up to 5 extra messages and double that with [Fire+](knowledgebase/fireplus)
 </Callout>
 
 I would just like to end this by saying suck it Discord, Fire quotes are better than forwards :)
@@ -376,7 +445,7 @@ The functionality of these commands remains the same, just a lot more slash comm
 
 Fire+ subscribers can now add extra vanities to their subscription, allowing them to set more than one vanity for a server
 
-You can learn more about this on the [Fire+ page](hc/plus.md#additional-vanity-urls)
+You can learn more about this on the [Fire+ page](knowledgebase/fireplus#additional-vanity-urls)
 
 This is a trial run of subscription add-ons and may not stick around (though if it were to be removed, existing add-ons will be kept free of charge) to see if people would be interested in adding extra features onto their subscription for a small fee
 
@@ -1253,7 +1322,7 @@ The best way to try out these brand spanking new clicky bois is with the `$ticta
 
 ### Per Channel Voice Regions
 
-Discord seems to have fully rolled out per channel voice regions, and Fire now has support for them! It will now log changes to channel regions and display all regions in the `$guild` command. It supports both normal voice channels and stage channels. Support for stage channels should also be available for [voice channel roles](hc/plus.md#voice-channel-roles).
+Discord seems to have fully rolled out per channel voice regions, and Fire now has support for them! It will now log changes to channel regions and display all regions in the `$guild` command. It supports both normal voice channels and stage channels. Support for stage channels should also be available for [voice channel roles](knowledgebase/fireplus#voice-channel-roles).
 
 ## Friday, March 26 2021
 
@@ -1261,7 +1330,7 @@ Discord seems to have fully rolled out per channel voice regions, and Fire now h
 
 Ever want to pin a message but you've hit Discord's limit of 50 pins in a channel? A good alternative to pins is a starboard, which you can now make with Fire!
 
-With Fire you can setup a starboard channel, set the amount of stars required to be added to the starboard and Fire+ users can even use a custom emoji!\* Learn more about Fire+ [here](hc/plus.md).
+With Fire you can setup a starboard channel, set the amount of stars required to be added to the starboard and Fire+ users can even use a custom emoji!\* Learn more about Fire+ [here](knowledgebase/fireplus).
 
 Just run `$starboard` or `/starboard` to get **star**ted (get it? star-ted because star-board haha I'm hilarious)
 
@@ -1299,7 +1368,7 @@ Permission roles allow you to set permissions for a role in a channel, run a com
 
 This is useful for roles such as a "No External Emojis" role that denies `Use External Emoji` for those pesky users using NSFW emotes or a "Bad Memer" role that denies `Attach Files` and `Embed Links` for those who can't help but use their image perms to be disruptive.
 
-Currently permission roles are limited to 1 permission role for non-plus servers and unlimited for plus servers, which you can learn more about [here](hc/plus.md)
+Currently permission roles are limited to 1 permission role for non-plus servers and unlimited for plus servers, which you can learn more about [here](knowledgebase/fireplus)
 
 ### Behind The Scenes Changes
 
@@ -1419,7 +1488,7 @@ You can now "plonk" users from the bot in your guild! Just run `$plonk @User#133
 Only took over a year but I have finally rewritten Fire's reaction roles and it is better than ever!\
 You can check out the demo video I recorded during development [here](https://static.inv.wtf/reactrolesdemo.mp4) which basically showcases the feature as a whole in a short 30 second clip.
 
-This feature is **plus only**! You can learn more about Fire+ [here](hc/plus.md).
+This feature is **plus only**! You can learn more about Fire+ [here](knowledgebase/fireplus).
 
 ## Thursday, February 4 2021
 
