@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@import "fumadocs-ui/css/default.css";
+@import "fumadocs-ui/css/neutral.css";
 @import "fumadocs-ui/css/preset.css";
 
 @theme {
@@ -48,7 +48,9 @@ html {
   scrollbar-gutter: stable;
 }
 body {
-  font-feature-settings: "rlig" 1, "calt" 1;
+  font-feature-settings:
+    "rlig" 1,
+    "calt" 1;
   font-family: "Inter", sans-serif;
   text-rendering: optimizeLegibility;
 }
